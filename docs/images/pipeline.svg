@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6a6f76"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d12f26"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="400" rx="20" fill="#ffffff" stroke="#e3e5e8" stroke-width="2"/>
+
+  <!-- top row: drawing pipeline -->
+  <g font-size="20" text-anchor="middle">
+    <g transform="translate(40 60)">
+      <rect width="170" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="85" y="40" font-weight="700" fill="#1f2328">SVG</text>
+      <text x="85" y="66" font-size="15" fill="#6a6f76">paths, shapes, fills</text>
+    </g>
+    <g transform="translate(270 60)">
+      <rect width="170" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="85" y="40" font-weight="700" fill="#1f2328">Strokes</text>
+      <text x="85" y="66" font-size="15" fill="#6a6f76">board mm, hatching</text>
+    </g>
+    <g transform="translate(500 60)">
+      <rect width="170" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="85" y="40" font-weight="700" fill="#1f2328">Timed path</text>
+      <text x="85" y="66" font-size="15" fill="#6a6f76">1 kHz, stops at corners</text>
+    </g>
+    <g transform="translate(730 60)">
+      <rect width="190" height="90" rx="12" fill="#fdecea" stroke="#d12f26" stroke-width="2"/>
+      <text x="95" y="40" font-weight="700" fill="#d12f26">Impedance + force</text>
+      <text x="95" y="66" font-size="15" fill="#6a6f76">soft into the board, 2.5 N</text>
+    </g>
+    <g transform="translate(980 60)">
+      <rect width="180" height="90" rx="12" fill="#1f2328"/>
+      <text x="90" y="40" font-weight="700" fill="#ffffff">FR3</text>
+      <text x="90" y="66" font-size="15" fill="#c9ccd1">joint torques</text>
+    </g>
+  </g>
+  <g stroke="#6a6f76" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M212 105 H266"/><path d="M442 105 H496"/><path d="M672 105 H726"/><path d="M922 105 H976"/>
+  </g>
+
+  <!-- bottom row: erase and camera loop -->
+  <g font-size="20" text-anchor="middle">
+    <g transform="translate(270 250)">
+      <rect width="170" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="85" y="40" font-weight="700" fill="#1f2328">Erase area</text>
+      <text x="85" y="66" font-size="15" fill="#6a6f76">from the pen's real path</text>
+    </g>
+    <g transform="translate(500 250)">
+      <rect width="170" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="85" y="40" font-weight="700" fill="#1f2328">Zig-zag wipe</text>
+      <text x="85" y="66" font-size="15" fill="#6a6f76">pad-wide lanes</text>
+    </g>
+    <g transform="translate(980 250)">
+      <rect width="180" height="90" rx="12" fill="#f6f7f9" stroke="#c9ccd1" stroke-width="2"/>
+      <text x="90" y="40" font-weight="700" fill="#1f2328">Wrist camera</text>
+      <text x="90" y="66" font-size="15" fill="#6a6f76">ArUco + ink check</text>
+    </g>
+  </g>
+  <g stroke="#6a6f76" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M355 152 V246"/>
+    <path d="M442 295 H496"/>
+    <path d="M672 295 H825 V154"/>
+    <path d="M1070 152 V246"/>
+  </g>
+  <!-- camera sends leftover spots back -->
+  <path d="M1070 342 V372 H585 V344" fill="none" stroke="#d12f26" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#r)"/>
+  <text x="828" y="365" font-size="15" text-anchor="middle" fill="#d12f26">ink left? wipe those spots again</text>
+  <text x="372" y="205" font-size="15" fill="#6a6f76">recorded live</text>
+</svg>

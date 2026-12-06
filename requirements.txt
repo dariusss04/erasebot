@@ -1,0 +1,17 @@
+# python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# pylibfranka must match the robot's system version (Desk > Settings). Pin it once checked.
+pylibfranka; sys_platform == "linux"
+numpy<2.3
+scipy
+streamlit==1.65.0               # newest for Python 3.10 (Ubuntu 22.04)
+svgpathtools==1.8.0
+shapely==2.1.2
+webcolors==25.10.0
+defusedxml==0.7.1
+mujoco==3.3.7
+pillow
+matplotlib
+# Camera (camera/, through drawing/camera.py)
+opencv-python-headless==5.1.0.95   # ArUco markers, homography; needs >= 4.7
+pyyaml==6.0.4                      # camera/board.yaml
+pyrealsense2==2.59.2.11152; sys_platform == "linux"   # the RealSense on the wrist

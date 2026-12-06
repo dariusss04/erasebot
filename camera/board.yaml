@@ -1,0 +1,63 @@
+# Geometry and tuning for the whiteboard camera module.
+# All lengths are millimetres in the WHITEBOARD FRAME.
+#
+# Whiteboard frame used here (lab setup of 2026-11-23, board lying on the table):
+#   origin  top-left corner of the black square of marker 0
+#   x       from marker 0 towards marker 1 (along the long side of the board)
+#   y       from marker 0 towards marker 3
+# This frame is the camera module's own choice. It still has to be agreed with
+# the robot calibration, or converted to the robot's whiteboard frame.
+
+board:
+  # Drawing area that the camera inspects.
+  # Strip between the two marker rows, clear of the paper around the markers.
+  # Proposal, to be confirmed by the team.
+  x_min: 20.0
+  x_max: 550.0
+  y_min: 65.0
+  y_max: 405.0
+  # Facing the board, x points right. Set true if y points up, false if down.
+  y_axis_up: false
+  # Resolution of the rectified (top-down) image.
+  px_per_mm: 2.0
+
+markers:
+  # ArUco markers stuck on the board OUTSIDE the drawing area, upright.
+  dictionary: DICT_4X4_50
+  size_mm: 35.0          # side length of the black square, measure after printing
+  centers_mm:            # marker id: [x, y] of the marker centre
+    # Ruler, 2026-11-23, final marker positions. Distances between the top-left
+    # corners of the black squares: 0-1 545, 3-2 545, 0-3 433, 1-2 442, 0-2 705,
+    # 1-3 696 mm. Least-squares fit, residuals 0.8 mm or less.
+    # Centre = top-left corner + half the size.
+    0: [17.5, 17.5]
+    1: [563.1, 17.5]
+    2: [565.3, 460.0]
+    3: [19.7, 451.0]
+  # Fewer visible markers than this: fall back to the last good homography.
+  min_markers: 3
+
+segmentation:
+  # A pixel is ink if it is at least this fraction darker than the clean board
+  # in any colour channel. Lower = more sensitive to faint residue.
+  min_darkness: 0.12
+  # Only used without a reference image: ink wider than this is not detected.
+  background_kernel_mm: 25.0
+  # Ink blobs smaller than this are treated as noise.
+  min_component_area_mm2: 4.0
+  # Pixels at or above this value in all channels are glare: nothing can be
+  # seen there, so they are reported as unobserved.
+  saturation_level: 250
+
+regions:
+  # Ink is grouped by grid cells of this size, one circle per cell.
+  # Choose roughly the eraser width.
+  cell_mm: 40.0
+  # Bounding boxes: ink blobs closer together than this share one box, blobs
+  # farther apart get their own. Choose roughly the eraser width.
+  merge_gap_mm: 40.0
+
+# Polygons in RAW IMAGE pixels that never show the board, e.g. the gripper
+# fingers. The camera is fixed to the gripper, so they are always at the same
+# pixels. Example: [[[0, 600], [300, 600], [300, 720], [0, 720]]]
+image_ignore_polygons: []

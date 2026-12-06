@@ -1,0 +1,28 @@
+# The MuJoCo board (motion/sim.py: 500 x 400 mm in DrawBot's frame) with four markers on it,
+# for testing the camera loop in simulation. Same frame as the real setup: origin at the top-left corner
+# of marker 0's black square = the board corner the simulation's 3-point touch records.
+board:
+  x_min: 10.0
+  x_max: 490.0
+  y_min: 40.0
+  y_max: 360.0
+  y_axis_up: false
+  px_per_mm: 2.0
+markers:
+  dictionary: DICT_4X4_50
+  size_mm: 35.0
+  centers_mm:
+    0: [17.5, 17.5]
+    1: [482.5, 17.5]
+    2: [482.5, 382.5]
+    3: [17.5, 382.5]
+  min_markers: 3
+segmentation:
+  min_darkness: 0.12
+  background_kernel_mm: 25.0
+  min_component_area_mm2: 4.0
+  saturation_level: 250
+regions:
+  cell_mm: 40.0
+  merge_gap_mm: 40.0
+image_ignore_polygons: []
