@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f2f4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)" stroke="#e3e5e8" stroke-width="2"/>
+  <!-- whiteboard with a half-erased drawing -->
+  <g transform="translate(800 66) scale(0.85)">
+    <rect width="420" height="220" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="3"/>
+    <g fill="none" stroke="#1f2328" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 60 H76 M58 60 V170 M40 170 H76"/>
+      <path d="M110 170 V60 L142 125 L174 60 V170"/>
+    </g>
+    <g fill="none" stroke="#1f2328" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".18">
+      <path d="M215 170 V60 H247 C277 60 277 115 247 115 H215"/>
+      <path d="M305 60 V170 H360"/>
+    </g>
+    <!-- wiping lanes -->
+    <path d="M200 70 H385 M385 100 H200 M200 130 H385 M385 160 H200" fill="none" stroke="#d12f26" stroke-width="2" stroke-dasharray="6 7" opacity=".55"/>
+    <!-- pad -->
+    <rect x="196" y="44" width="48" height="34" rx="6" fill="#d12f26"/>
+    <rect x="212" y="10" width="16" height="36" rx="4" fill="#6a6f76"/>
+  </g>
+  <text x="70" y="150" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="#1f2328">Erase<tspan fill="#d12f26">Bot</tspan></text>
+  <text x="74" y="205" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#4b5058">Draw any SVG on a whiteboard, then wipe it clean.</text>
+  <text x="74" y="245" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#6a6f76">Franka FR3 · 1 kHz force control · camera check</text>
+</svg>

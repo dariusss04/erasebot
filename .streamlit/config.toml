@@ -1,0 +1,7 @@
+[server]
+# Only this computer can open the app: it drives a real robot and has no login.
+address = "localhost"
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
